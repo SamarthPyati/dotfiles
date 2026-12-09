@@ -6,6 +6,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # ---- Custom alias ----
+alias cloc="tokei"
 alias pip="pip3"
 alias python="python3"
 alias ipy="ipython"
@@ -24,7 +25,7 @@ alias tks="tmux kill-session -t"
 alias tat="tmux attach -t"
 
 alias lsd="ls -d */"
-alias tg="tree . --gitignore"
+alias tg="tree --gitignore"
 
 
 # Yazi Config
@@ -135,9 +136,9 @@ export MANPATH="/usr/local/man:$MANPATH"
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR=code
+  export EDITOR="code --wait"
 else
-  export EDITOR=code
+  export EDITOR="subl -w"
 fi
 
 # Compilation flags
@@ -178,5 +179,11 @@ source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 
 export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"
 
-# Added by Antigravity
-export PATH="/Users/samarthpyati/.antigravity/antigravity/bin:$PATH"
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+
+# Antigravity IDE
+export PATH="/Users/samarthpyati/.antigravity-ide/antigravity-ide/bin:$PATH"
+alias antigravity="agy-ide"
+
+# opencode
+export PATH=/Users/samarthpyati/.opencode/bin:$PATH
